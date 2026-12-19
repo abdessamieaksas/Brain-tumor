@@ -4,10 +4,6 @@ const API = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '')
 const MAX_BYTES = 4 * 1024 * 1024
 const pretty = { glioma: 'Glioma', meningioma: 'Meningioma', notumor: 'No tumor', pituitary: 'Pituitary' }
 
-function Logo() {
-  return <span className="brand"><span className="brand-icon" aria-hidden="true">✳</span><span>neuro<span className="brand-accent">lens</span><small>RESEARCH STUDIO</small></span></span>
-}
-
 export default function App() {
   const input = useRef(null)
   const [file, setFile] = useState(null)
@@ -52,15 +48,14 @@ export default function App() {
   const sorted = result?.scores?.slice().sort((a, b) => b.score - a.score)
 
   return <div className="page">
-    <header className="site-header"><Logo /><span className="header-tag"><i /> Interactive model demo</span></header>
+    <header className="site-header"><span className="project-name">Brain MRI Classifier</span><span className="header-tag"><i /> Student project</span></header>
     <main>
       <section className="intro">
-        <div className="intro-copy"><div className="eyebrow"><span className="eyebrow-line" /> MACHINE LEARNING · MEDICAL IMAGING</div>
-          <h1>A closer look<br/>at <em>brain MRI.</em></h1>
-          <p>Explore how a ResNet50 model classifies MRI images. Upload a scan, view its predicted class, and see the image regions that influenced the result.</p>
-          <div className="intro-meta"><span>01 / Upload an image</span><span>02 / Run analysis</span><span>03 / Explore the result</span></div>
+        <div className="intro-copy"><div className="eyebrow">MACHINE LEARNING DEMO <span>·</span> RESNET50</div>
+          <h1>Explore a brain MRI<br/><em>with machine learning.</em></h1>
+          <p>Upload an MRI image to see the model’s predicted class, class scores, and an optional attention map.</p>
         </div>
-        <div className="intro-art" aria-hidden="true"><div className="orbit orbit-1"/><div className="orbit orbit-2"/><div className="orbit orbit-3"/><div className="art-center">✳</div><span className="art-caption">VISUALIZING THE UNSEEN / 001</span></div>
+        <div className="intro-steps" aria-label="How it works"><div><span>01</span><strong>Upload an MRI</strong></div><div><span>02</span><strong>Run the model</strong></div><div><span>03</span><strong>Review the results</strong></div></div>
       </section>
 
       <section className="workspace" aria-label="MRI image analysis">
@@ -76,7 +71,7 @@ export default function App() {
         </div>
 
         <div className="panel results-panel"><div className="panel-heading"><span className="step">02</span><div><h2>Model results</h2><p>Classification &amp; visual explanation</p></div></div>
-          {!result ? <div className="result-empty"><span className="result-symbol">◎</span><strong>{working ? 'Processing your image' : 'Ready when you are'}</strong><p>{working ? 'Running the model on your image…' : 'Upload an MRI and run the analysis to see the model output here.'}</p></div> : <div className="result-content">
+          {!result ? <div className="result-empty" aria-live="polite"><span className="result-symbol" aria-hidden="true">◎</span><strong>{working ? 'Processing your image' : 'Ready when you are'}</strong><p>{working ? 'Running the model on your image…' : 'Upload an MRI and run the analysis to see the model output here.'}</p></div> : <div className="result-content">
             <div className="result-feature"><span className="result-label">PREDICTED DATASET CLASS</span><strong>{pretty[result.prediction] || result.prediction}</strong><span className="result-pct">{(sorted[0].score * 100).toFixed(1)}% <small>model score</small></span></div>
             <div className="score-header">CLASS SCORES <span>SOFTMAX OUTPUT</span></div>
             <div className="scores">{sorted.map(({ label, score }) => <div key={label} className="score-row"><div className="score-name"><span>{pretty[label] || label}</span><b>{(score * 100).toFixed(1)}%</b></div><div className="bar"><div style={{width: `${Math.max(0, Math.min(100, score * 100))}%`}}/></div></div>)}</div>
@@ -84,7 +79,11 @@ export default function App() {
           </div>}
         </div>
       </section>
+      <section className="about" aria-label="About brain tumors and this app">
+        <article className="about-card"><span className="about-label">THE BASICS</span><h2>What is a brain tumor?</h2><p>A brain tumor is a growth of abnormal cells in the brain. It can be noncancerous or cancerous. Depending on its size and location, it may affect how the brain works and cause symptoms such as headaches, seizures, or changes in vision or balance.</p><a href="https://www.cancer.gov/types/brain/patient/adult-brain-treatment-pdq" target="_blank" rel="noreferrer">Read more from the National Cancer Institute <span aria-hidden="true">↗</span></a></article>
+        <article className="about-card"><span className="about-label">ABOUT THIS PROJECT</span><h2>What does this app do?</h2><p>This student project uses a ResNet50 model to compare an uploaded MRI image with four dataset classes: glioma, meningioma, pituitary, and no tumor. It shows model scores and, optionally, an attention map of image regions that influenced the prediction.</p><p className="about-footnote">It is a learning demo, not a medical test or diagnosis.</p></article>
+      </section>
       <aside className="notice"><span>ⓘ</span><p><strong>A school project for learning and demonstration.</strong> This model has not been validated for clinical use. Its class scores do not provide a diagnosis or calibrated medical certainty.</p></aside>
-    </main><footer><Logo /><span>RESNET50 · PYTORCH · REACT + FASTAPI</span><span>Built for learning, not clinical decisions.</span></footer>
+    </main><footer><span>Brain MRI Classifier</span><span>ResNet50 · PyTorch · React + FastAPI</span><span>Built for learning, not clinical decisions.</span></footer>
   </div>
 }

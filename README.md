@@ -1,4 +1,4 @@
-# NeuroLens — single Vercel project
+# Brain MRI Classifier — single Vercel project
 
 This version runs the polished **React + Vite frontend** and the **PyTorch + FastAPI inference function** in one Vercel project at the same URL. Your trained `.pth` checkpoint is included in `models/`. The API routes are `/api/predict` and `/api/health`; uploads are processed in memory and not stored by the application.
 
