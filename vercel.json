@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "functions": {
+    "api/predict.py": {
+      "maxDuration": 120,
+      "includeFiles": "models/**",
+      "excludeFiles": "{node_modules/**,src/**,dist/**}"
+    },
+    "api/health.py": {
+      "includeFiles": "models/**",
+      "excludeFiles": "{node_modules/**,src/**,dist/**}"
+    }
+  }
+}
